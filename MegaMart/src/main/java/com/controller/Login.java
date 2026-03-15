@@ -24,29 +24,31 @@ public class Login extends HttpServlet {
 		lm.setEmail(email);
 		lm.setPassword(password);
 
-		UserDAOInterface ud = new UserDAO();
+		UserDAOInterface dao = new UserDAO();
 
-		UserModel user = ud.selectUser(lm);
+		UserModel user = dao.selectUser(lm);
 
 		if (user != null) {
 
 			HttpSession session = request.getSession();
 			session.setAttribute("user", user);
 
-			if (user.getRole().equals("admin")) {
+			// Print role for debugging
+			System.out.println("User role: " + user.getRole());
+
+			if ("admin".equalsIgnoreCase(user.getRole())) {
 
 				response.sendRedirect("ProductController");
 
 			} else {
 
-				response.sendRedirect("UserHome.jsp");
+				response.sendRedirect("home.jsp");
 
 			}
 
 		} else {
 
 			response.sendRedirect("login.jsp");
-
 		}
 	}
 }

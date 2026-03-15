@@ -1,30 +1,35 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>Login Page</title>
 </head>
+
 <body>
-<h2 class="title">LOGIN PAGE</h2>
 
-    <form method="post" action="Login">
+<h2>LOGIN PAGE</h2>
 
-        <label>Email</label>
-        <input type="text" name="email" class="form-control mb-3"
-               placeholder="Enter Email" required>
+<form method="post" action="Login">
 
-        <label>Password</label>
-        <input type="password" name="password" class="form-control mb-4"
-               placeholder="Enter Password" required>
+Email:
+<input type="email" name="email" placeholder="Enter Email" required>
+<br><br>
 
-        <button type="submit" class="btn btn-login">LOGIN</button>
+Password:
+<input type="password" name="password" placeholder="Enter Password" required>
+<br><br>
 
-    </form>
+<button type="submit">LOGIN</button>
 
-    <p class="text-center mt-3">
-        New User?  
-        <a href="index.jsp" class="register-link">Register Here</a>
-    </p></body>
+</form>
+
+<br>
+
+New User?
+<a href="index.jsp">Register Here</a>
+
+</body>
 </html>

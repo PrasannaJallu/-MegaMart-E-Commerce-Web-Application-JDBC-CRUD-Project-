@@ -1,34 +1,27 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
+pageEncoding="UTF-8"%>
 
+<%
+if(session.getAttribute("user")==null){
+	response.sendRedirect("login.jsp");
+}
+%>
 
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Home - MegaMart</title>
+<title>Home</title>
 </head>
+
 <body>
 
-	<h1>Home Page</h1>
-	<%
-	if (session.getAttribute("email") == null) {
-		response.sendRedirect("login.jsp");
-		return;
-	}
+<h1>Welcome User</h1>
 
-	String userEmail = (String) session.getAttribute("email");
-	%>
-
-
-	<p>
-		Welcome,
-		<%=userEmail%>
-	</p>
+<a href="ViewProducts">View Products</a>
+<br><br>
 
 <a href="Logout">Logout</a>
-
-
 
 </body>
 </html>

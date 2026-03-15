@@ -52,6 +52,14 @@ List<ProductModel> list = (List<ProductModel>)request.getAttribute("products");
 if(list != null){
 for(ProductModel p : list){
 %>
+<%
+com.model.UserModel user =
+(com.model.UserModel)session.getAttribute("user");
+
+if(user==null || !"admin".equals(user.getRole())){
+	response.sendRedirect("login.jsp");
+}
+%>
 
 <tr>
 <td><%=p.getProductId()%></td>
